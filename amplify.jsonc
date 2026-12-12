@@ -1,0 +1,8 @@
+{
+  "name": "control-deck",
+  "deploy": {
+    "install": "true",
+    "build": "mkdir -p dist && cp index.html dist/index.html",
+    "output_directory": "dist"
+  }
+}
