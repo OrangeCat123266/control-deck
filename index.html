@@ -109,7 +109,7 @@ body.race-theme.ambient-open .side button.active{background:#172231b3}
 body.holiday-theme{color-scheme:light;--pine:#174d45;--cranberry:#a22e53;--ink:#29443e;--cream:#fffdf9;--line:#eadfd6}
 body.holiday-theme{color:var(--ink);background:radial-gradient(circle at 9% 8%,#f9dce8 0,transparent 30%),radial-gradient(circle at 96% 38%,#d9eee3 0,transparent 33%),radial-gradient(circle at 30% 100%,#ece2ff 0,transparent 45%),#fff8ef;min-height:100vh}
 body.holiday-theme .shell{max-width:1160px;padding-top:24px;padding-bottom:44px}
-body.holiday-theme .holiday-hero{position:relative;overflow:hidden;padding:53px 30px 24px;border-radius:25px;background:radial-gradient(circle at 90% 10%,#377f70 0,transparent 60%),linear-gradient(120deg,#153e37,#206155);color:#fff9ec;border:1px solid #2f6e5c;box-shadow:0 12px 32px #254f3c24;min-height:205px}
+body.holiday-theme .holiday-hero{position:relative;overflow:hidden;padding:53px 30px 24px;border-radius:25px;background:radial-gradient(circle at 90% 10%,#286455 0,transparent 60%),linear-gradient(120deg,#153e37,#206155);color:#fff9ec;border:1px solid #2f6e5c;box-shadow:0 12px 32px #254f3c24;min-height:205px}
 body.holiday-theme .holiday-hero:before{content:'✧  ❄  ✧';font-size:66px;letter-spacing:25px;color:#ffffff10;position:absolute;bottom:-14px;left:24%;pointer-events:none}
 body.holiday-theme .hero-copy,body.holiday-theme .hero-actions{position:relative;z-index:1}
 body.holiday-theme .holiday-kicker{font-size:10px;font-weight:750;letter-spacing:.14em;color:#ffdda0}
@@ -129,7 +129,7 @@ body.holiday-theme .primary{background:#a52f55;color:#fff;border:1px solid #9426
 body.holiday-theme .panel,body.holiday-theme .stat,body.holiday-theme .day-nav{background:#fffefa;border:1px solid var(--line);box-shadow:0 5px 18px #60463409;border-radius:18px}
 body.holiday-theme .day-nav{border-top:4px solid #91c5ac}
 body.holiday-theme .date-head h2{color:#1b5549;font-family:Georgia,serif;font-size:25px}
-body.holiday-theme .muted,body.holiday-theme .date-note,body.holiday-theme .meta,body.holiday-theme .test-empty{color:#626f67}
+body.holiday-theme .muted,body.holiday-theme .date-note,body.holiday-theme .meta,body.holiday-theme .test-empty{color:#46584f}
 body.holiday-theme .week button{background:#f6f1eb;color:#365349;border-color:#eee7df}
 body.holiday-theme .week button:nth-child(6),body.holiday-theme .week button:nth-child(7){background:#fce8ee}
 body.holiday-theme .week button.active,body.holiday-theme .view-links button.active{background:#206557;color:#fff;border-color:#206557}
@@ -144,13 +144,13 @@ body.holiday-theme .stat:nth-child(1) strong{color:#963656}
 body.holiday-theme .stat:nth-child(2) strong{color:#845719}
 body.holiday-theme .progress{background:#cce5d7}
 body.holiday-theme .progress i{background:#28775e}
-body.holiday-theme .ships-progress{background:linear-gradient(115deg,#71335e,#a74768);border-color:#923f61;border-radius:18px;box-shadow:0 7px 18px #8734521a}
+body.holiday-theme .ships-progress{background:linear-gradient(115deg,#71335e,#883653);color:#fff9f5;border-color:#923f61;border-radius:18px;box-shadow:0 7px 18px #8734521a}
 body.holiday-theme .ships-kicker{color:#ffe2ad}
 body.holiday-theme .ships-title strong{color:#ffe8a9}
 body.holiday-theme .ships-detail{color:#fff3e8}
 body.holiday-theme .ships-track{background:#ffffff32}
 body.holiday-theme .ships-track i{background:linear-gradient(90deg,#ffd487,#ffe7ad,#b6edc9)}
-body.holiday-theme .ships-progress.ready{background:linear-gradient(115deg,#215e4b,#36846d)}
+body.holiday-theme .ships-progress.ready{background:linear-gradient(115deg,#215e4b,#286b56)}
 body.holiday-theme .ships-icon{width:65px;height:50px}
 body.holiday-theme .tests-panel{border-top:4px solid #e3b26b}
 body.holiday-theme .test-date{background:#fff1d7;border-color:#efdfb5;color:#80551f}
@@ -214,6 +214,15 @@ body:not(.race-theme) .header-controls {
 body.holiday-theme .hero-actions {
   justify-self: end;
 }
+
+body.holiday-theme .holiday-hero #today,
+body.holiday-theme .holiday-hero #plannerSubtitle{color:#f1faf4}
+body.holiday-theme .holiday-hero .header-controls button:not(.primary){color:#214840;background:#fff9ee}
+body.holiday-theme .week button.active .test-marker{color:#fff2c7}
+body.holiday-theme .tag,body.holiday-theme .test-date{color:#30473f!important}
+body.holiday-theme .chat-bubble{background:#e1f1e8;color:#203d35}
+body.holiday-theme .chat-bubble.mine{background:#f9e2ec;color:#55243c}
+body.holiday-theme .chat-bubble small{color:#47574f}
 </style></head><body class="ambient-open mode-amber"><div id="cockpitView" aria-hidden="true"></div><section id="loginScreen" class="login-screen"><div class="login-card"><div class="login-mark">CONTROL / DECK</div><h1 id="loginTitle">Your workspace.</h1><p id="loginDescription" class="muted">Sign in with your approved Control Deck account.</p><form id="loginForm"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="username" required><label for="loginPassword">Password</label><input type="password" id="loginPassword" autocomplete="current-password" required><button class="primary" type="submit" id="loginSubmit">Sign in</button></form><form id="inviteForm" hidden>
   <label for="invitePassword">New password</label>
   <input id="invitePassword" type="password" autocomplete="new-password" required>
