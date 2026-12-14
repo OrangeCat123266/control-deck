@@ -489,6 +489,69 @@ body.quest-theme {
 .quest-theme .chat-bubble.mine { background: #4c3925; color: var(--quest-text); }
 .quest-theme .chat-bubble small { color: #e7dbc0; }
 
+
+.quest-theme #plannerHeader {
+  min-height: 210px;
+  border: 3px solid #bc9d60;
+  border-radius: 4px;
+  background: #1a2d23;
+  box-shadow: inset 0 0 0 2px #332719, 0 5px 0 #0b120e, 0 16px 32px #090f0c9e;
+}
+.quest-theme #plannerHeader::before {
+  inset: 0;
+  clip-path: none;
+  background: linear-gradient(90deg, #11231bf7 0%, #11231beb 32%, #11231b91 57%, #11231b1c 100%), url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAwAAAAEACAIAAACLfIbwAAAMm0lEQVR42u3dW6wcdR0H8N3jCrTUcoqUxJ4b5RS59AaKQkuMEQKEooAkRogkEMTLo8YH4xtvxAejjxqRQEIChqhEpRUUeRI0GpC23BTa055LTUvoRaApwaNvezZxl509O5f//P+fz9NkM52dnZkz8+1/fvn9m2OXXtoAAEjJiEMAAAhAAAACEACAAAQAIAABAAhAAAACEABAOFqNpoMAAKTFCBAAIAABAAhAAACRaTUVAQEAiTECBAAIQAAAAhAAQGT0AQIAkmMECAAQgAAABCAAAAEIAEAAAgAQgAAABCAAgIC0mk2NgACAtBgBAgAEIAAAAQgAIDIthwCAlL320O25b/PCOx9xYANnBAgAEIAAAAQgAIDItBraAMGyfPOeL1a+Dz++/1dOBITIszV4RoAAAAEIAEAAAgCITHPy8k86CtBoNHbcuH2g9Sc+dm7l+zx76PBA6+984lknGhqNxqsP3lbad11016MOeICMAAEAAhAAgAAEABAZfYBgmQatvwmCv3fwd0ej0TACBAAIQAAAAhAAQHRaMf2Yb3z1lkK3/5OfPe6KidjOnXrkAKTCCBAAIAABAAhAAACRaTWb4TYouOGGbUHtz44dg80VtWvXc64wgMSF/JxNmREgAEAAAgAQgAAAIhNVH6Bazs0EAJTOCBAAIAABAAhAAACRaTUCbk+w63c176Oj9QMAngVBMgIEAAhAAAACEABAZFpNLycBoDCes2EyAgQACEAAAAIQAEBkWl5NAkCBPGeDZAQIABCAAAAEIAAAAQgAQAACABCAAAAEIACAgDTXb/u0owDUzj13fiH3bd7/0G8c2AS99NMv5b7NjV97zIENnBEgAEAAAgAQgAAAItNyCIAQXH/dFbXbhyef+osTBzVlBAgAEIAAAAQgAIDItBpNBwGon9lDh6vfCffPKGz8+mOujQQZAQIABCAAAAEIACAyzfO3X+EoAABJMQIEAAhAAAACEABAZPQBAgCSYwQIABCAAAAEIACAyLQu3by+70p/37PfkQLI6Dt33ND18x88vCv3dbLIcp/Pi+cFdWEECAAQgAAABCAAgMi0sqzUbGoWBDCsLPfSvNapSpZ6oxf3zrgYqJwRIABAAAIAEIAAACKTqQZo66bz+q7jnS7AB7vlqi25rDPo/Tk0ninLc/cdN9Z6/x94+Img9scIEACQHAEIABCAAABi18ptS1oFATQajUZj38xC7us8/uzutO63CfzGa6/+VFJ/F9deM9jv/f0f/1ro/hgBAgCSIwABAAIQAEDscqsB2rrxvL7r7H7pgCMOJGVi3dqun88uHGkvz8wfzuUeGxPPlC7XzKHDSf3eZsGFYEaAAIDkCEAAgAAEABC7VqnfplcQUKJv3359189/+MiTua9DBWr+TPnDM39zDis8v0aAAIDkCEAAgAAEABC7UmuAtlwy1Xed3S/rFQSAZwrFMgIEAAhAAAACEABAZFqh7VCzqVkQUKybt23OZR33q/AVfY6+ddt1XT//0aNP5b5Op80XT5Z2DPe8cjDKa8MIEACQHAEIABCAAABil6kG6ODCYUeKWlgztWqg9Y8eeNtBi9i+mYXc1/n1n/c6sDWSpVYm5BqXImp95t59K6lj2IsRIAAgOQIQACAAAQDErhVCfc/I6FIp0prR/jUcRw+q26C7sfHu18/8XI9rRhuXZEysW9v189mFI+3lmfkM98Ocrpmnn3u+6+fTk+NOVsmKqLO56cpNuawTxH0yp2O459Ww6oSMAAEAyRGAAAABCAAgdkHMBTbo+8hmwoUbmy6ayGU7e1+ddfUnfi25xpZn80WTLpKSDdq3Znzl2aXtWxG9pvYfP+F+WwIjQABAcgQgAEAAAgCIXauOO52lRmHva/WrP9h04USh2+98jz46eWbf9Y/NvhPssVpsvZ/Pdj7cfTsj77ei/IMv+hrrtHr16aV914l/n3I3j1gRfWuKkFuvqVVn5LI/u9/Y3/XzzWeP5bKdLdPra/3sNgIEACRHAAIABCAAgNiVWuhw7GT3mpKJxuhA2+n1PnJ0xVJdS5Zah7zeNZZZVzGMQd+jl3kMqdd1GMIcgp1Wf6R7vdGqFae1l48ePd53nU0b8p+Hq9f33nz1lQNtZ8+/3nSRQ46MAAEAAhAAgAAEABCZVso/vi61OyFrNsOa2yWvviCh/S5IQWh9a2IVWv+kqu69RoAAgOQIQACAAAQAELsgaoCKeB+ZpU/J5Lpzc//ezvm2shhfeXbu+1Dme/SNH+/fN+Wlf8z5SxtSluNc5t8O9dLrnI6MDvYIWDzWfw6+Iu6ruNcV8UwxAgQAJEcAAgAEIACA2LUcgnwNOt9WEkpsqfPWoeO122cYxjA1W0Xcr4qov0z6/hnyfbLmzxQjQABAcgQgAEAAAgCIXRA1QFW9j6yqV1BVqnqPvvGC/n0dXv7nfFDHqlliEdAlF4w1KMbbJ99rL0+sW9t1nQd/8WTXz6cnu1+3B06c6Pu9n714Q9/vnV040l6eme9/LzqY4XvrIrVeU08/9/xA11jKsvSsOmtsZd/tZOlZZQQIAEiOAAQACEAAALHTB2iZypxvKwkDlty0/nta33WuO2ex6+dPvTmS+/7UhXm+0nTs5DtdP59ojOayndEVZxa6/7XvW1ORLM+R8WOzXT+fG50I6v5TRM8qI0AAQHIEIABAAAIAiF2pNUBZ3hNvX3mq6+fPvnt6JQcoppqJkN+jX7Khf+3Uy6/P1+6YZ/ldAHVXx2elESAAIDkCEAAgAAEAxE4foJxVNd9WmTrf9ZY5V1qz2QxqO8Thmm2faC9nmZPL/ao4w9SJFtG3hvKV2bPKCBAAkBwBCAAQgAAAYqcGKFDD9FQos99Slv3Mq07o4ul1fdd55Y2F0s5Rlv2pyzUDkNq9xQgQAJAcAQgAEIAAAGKnBihnIc+3VZXK6oSOzfZfB9yvor7PlNmrrJeUe03lpYieVUaAAIDkCEAAgAAEABA7NUAEocw6IQAwAgQACEAAAAIQAEBk1AAtU5nzbYF5vnC/Ku5vR31h+PecInpWGQECAJIjAAEAAhAAQOzUAFEb3uUDkBcjQACAAAQAIAABAERGDRDRmhudaC9/Zs1Sj5P1jVP1+zFrzqr1ubhg/Ucr+d5n3lhanl04kss27/38+ZV8L+EL7VxnqZs82Airz1OZPauMAAEAyRGAAAABCAAgdsHVAJkni2F0vvP+ysazHJAKVVX3E6vO2qN7f7vPASnovtGLHmPxMQIEAAhAAAACEABAZPQBovbU+oQjtLqfz00vDvYPps+pxfemXA8UWp3o/uMnBvsHq87I5Xuz1C3xwYwAAQACEACAAAQAEBk1QImqe78ldT/h0O+nWr3mJtMrKF96BcXHCBAAIAABAAhAAACRUQNE0NT6hEndT/jUBpVPb556MQIEAAhAAAACEABAZNQAERx1P+H404m328t3bZ0q7XtPLi7932zFyKITkaOY5hH77o4N7eXv73zdyaWv8yY+1F42AgQAJEcAAgAEIACA2DUvv+lqRyFwsb7nHqbW54EX5tvLd182Vsn+d9bHXLV6VZTXnn4/adIriJBtX3mq6+eDznFpBAgASI4ABAAIQAAAsVMDVKDOfgMzs/+x/41ievzEVIszPrW2vfzzPfsr+V3qfqr1vV/ubi/fd+uWoPZNbZBnTQj7oAYIAGCZBCAAQAACAIidGiAKYT6velH3Qy+95mUbph6o7vWRDK9Xf7syrw0jQABAcgQgAEAAAgCInRqggNT9vXhd6n6GmUcspp5D6n7IS2fvotNPi3NevFjnZEz52WcECABIjgAEAAhAAACxC6IG6NR7S3UVsb4/jkletT6dtTgXTi9ts+61NZ1CqxlS90NVzCOWnT5J5RwTI0AAQHIEIABAAAIAiF2pNUB59VHofBf45c3rc9lm3RX9zriOc3vF1LOn0/jU2vby3IEjfT9X90PI1AZRFSNAAIAABAAgAAEARKaQGiBzpoSv1zmqY60P/0/dTxw659i679Yttdv/k4tL/8deMbLYd/0s9UCeL+TFCBAAIAABAAhAAACR6VkDVNVcJLHOC9brvXUI77PV/cQhtLqfB1880F6+a+tULY7hoDUrlH9eyrxPqjcKU175xAgQAJAcAQgAEIAAAGJX6lxgMQn53bAeP/XywAvz7eW7Lxsb6N/q9xO+MmuhsvQNiqnOaZh5xOpS31NVPW5V31uEXrXFRoAAgOQIQACAAAQAELuga4BiegdZlaLrfsan1raX5w4cccBLoO4nTHoIfbCi5zUbph6INDOAESAAIDkCEAAgAAEAxO5/VDohZ+8/cxUAAAAASUVORK5CYII=") center 54% / cover no-repeat;
+  image-rendering: pixelated;
+}
+.quest-theme #plannerHeader::after {
+  inset: auto 3px 3px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #c4a364 0 12px, #735c35 12px 16px);
+}
+.quest-theme #accountTitle {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-weight: 900;
+  letter-spacing: -.045em;
+  color: #ffe0a0;
+  text-shadow: 2px 3px #281c13;
+}
+.quest-theme #plannerHeader .muted {
+  width: fit-content;
+  background: #102019;
+  padding: 3px 6px;
+}
+.quest-theme :is(.panel,.stat,.day-nav,.ships-progress,dialog) {
+  border-style: solid;
+  border-width: 2px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px #0b1510, 0 4px 0 #0b1510;
+}
+.quest-theme :is(.day-nav,.tests-panel,.side,.ships-progress) { border-top-color: #c4a364; }
+.quest-theme :is(button,input,select,textarea,.tag,.test-date,.test-countdown,.chat-bubble) { border-radius: 3px; }
+.quest-theme :is(.week button,.date-controls button,.header-controls button,.view-links button) {
+  border: 2px solid #68785c;
+  box-shadow: inset 0 2px #ffffff15, inset 0 -2px #0006, 0 2px #0b1510;
+}
+.quest-theme :is(.week button.active,.view-links button.active,.header-controls .primary) { border-color: #e0bb76; }
+.quest-theme :is(.progress,.ships-track) {
+  position: relative;
+  border-radius: 2px;
+  border: 2px solid #829375;
+  background: #0d1d15;
+}
+.quest-theme .ships-track { height: 16px; }
+.quest-theme :is(.progress,.ships-track)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(5% - 2px), #0d1d15 calc(5% - 2px) 5%);
+}
+.quest-theme .ships-title strong { font-family: ui-monospace, monospace; }
+@media (max-width: 650px) {
+  .quest-theme #plannerHeader::before { background-position: 62% center; }
+  .quest-theme #plannerHeader { min-height: 178px; }
+}
 </style></head><body class="ambient-open mode-amber"><div id="cockpitView" aria-hidden="true"></div><section id="loginScreen" class="login-screen"><div class="login-card"><div class="login-mark">CONTROL / DECK</div><h1 id="loginTitle">Your workspace.</h1><p id="loginDescription" class="muted">Sign in with your approved Control Deck account.</p><form id="loginForm"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="username" required><label for="loginPassword">Password</label><input type="password" id="loginPassword" autocomplete="current-password" required><button class="primary" type="submit" id="loginSubmit">Sign in</button></form><form id="inviteForm" hidden>
   <label for="invitePassword">New password</label>
   <input id="invitePassword" type="password" autocomplete="new-password" required>
