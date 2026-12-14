@@ -877,7 +877,13 @@ body.winter-theme::after {
 .cooper-christmas #plannerHeader .garland i:nth-child(4n+2) { --bulb: #ffdd79 !important; }
 .cooper-christmas #plannerHeader .garland i:nth-child(4n+3) { --bulb: #8cf5b4 !important; }
 .cooper-christmas #plannerHeader .garland i:nth-child(4n+4) { --bulb: #9edfff !important; }
+/* Keep the animated flakes at the edges of Cooper's planner. */
+.cooper-christmas #plannerHeader::before { display: none; }
 body.cooper-christmas::after {
+  --snow-edge: clamp(42px, 10vw, 140px);
+  mask-image: linear-gradient(to right,
+    #000 0, #000 calc(var(--snow-edge) - 12px), transparent var(--snow-edge),
+    transparent calc(100% - var(--snow-edge)), #000 calc(100% - var(--snow-edge) + 12px), #000 100%);
   content: '';
   position: fixed;
   inset: 0;
@@ -898,23 +904,6 @@ body.cooper-christmas::after {
 }
 
 
-.cooper-christmas #workspace::before {
-  --snowbank-width: clamp(9px, calc((100vw - 1160px) / 2), 104px);
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 0 49%, #f8fdff 43%, #d9edf8 61%, transparent 72%)
-      left top / var(--snowbank-width) 182px repeat-y,
-    radial-gradient(ellipse at 100% 48%, #f8fdff 43%, #d9edf8 61%, transparent 72%)
-      right 42px / var(--snowbank-width) 211px repeat-y,
-    radial-gradient(ellipse at 0 37%, #fff 40%, #d6ebf8 59%, transparent 72%)
-      left 69px / var(--snowbank-width) 265px repeat-y,
-    radial-gradient(ellipse at 100% 55%, #fff 40%, #d6ebf8 59%, transparent 72%)
-      right top / var(--snowbank-width) 248px repeat-y;
-}
 </style></head><body class="ambient-open mode-amber"><div id="cockpitView" aria-hidden="true"></div><section id="loginScreen" class="login-screen"><div class="login-card"><div class="login-mark">CONTROL / DECK</div><h1 id="loginTitle">Your workspace.</h1><p id="loginDescription" class="muted">Sign in with your approved Control Deck account.</p><form id="loginForm"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="username" required><label for="loginPassword">Password</label><input type="password" id="loginPassword" autocomplete="current-password" required><button class="primary" type="submit" id="loginSubmit">Sign in</button></form><form id="inviteForm" hidden>
   <label for="invitePassword">New password</label>
   <input id="invitePassword" type="password" autocomplete="new-password" required>
