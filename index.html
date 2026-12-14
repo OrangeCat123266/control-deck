@@ -232,8 +232,143 @@ body.holiday-theme textarea{background-color:#fff;color:#29443e}
 body.holiday-theme input::placeholder,
 body.holiday-theme textarea::placeholder{color:#58665e;opacity:1}
 
-body:not(.race-theme,.holiday-theme) .chat-bubble{color:#fff}
-body:not(.race-theme,.holiday-theme) .chat-bubble small{color:#f3ece8}
+body:not(.race-theme,.holiday-theme,.galaxy-theme) .chat-bubble{color:#fff}
+body:not(.race-theme,.holiday-theme,.galaxy-theme) .chat-bubble small{color:#f3ece8}
+
+body.galaxy-theme {
+  color-scheme: dark;
+  --galaxy-text: #f4f2ff;
+  --galaxy-muted: #c4c9eb;
+  --galaxy-lavender: #d9baff;
+  --galaxy-ice: #a3f3ff;
+  --galaxy-surface: #151934;
+  --galaxy-control: #23294a;
+  --galaxy-line: #515d90;
+  --galaxy-accent: linear-gradient(120deg, #c4a7ff, #a0effb);
+  color: var(--galaxy-text);
+  background:
+    radial-gradient(1px 1px at 19px 29px, #e2e6ff9c 95%, transparent) 0 0 / 79px 97px,
+    radial-gradient(1px 1px at 53px 62px, #b7a5f999 95%, transparent) 0 0 / 131px 109px,
+    radial-gradient(ellipse at 94% 2%, #34245c 0%, transparent 49%),
+    radial-gradient(ellipse at 0% 48%, #122d51 0%, transparent 57%),
+    #0a0c20;
+  min-height: 100vh;
+}
+.galaxy-theme #plannerHeader {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(20px, 4vw, 44px);
+  min-height: 182px;
+  color: var(--galaxy-text);
+  background: linear-gradient(112deg, #171935 14%, #231a43 55%, #293363);
+  border: 1px solid #6661a2;
+  border-radius: 25px;
+  box-shadow: 0 20px 55px #07091b80;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.galaxy-theme #plannerHeader::before,
+.galaxy-theme #plannerHeader::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.galaxy-theme #plannerHeader::before {
+  width: 250px;
+  height: 250px;
+  right: 6%;
+  top: -84px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 33% 40%, #d7c8ff 0%, #9576ee 28%, #4b388e 55%, #252456 72%);
+  box-shadow: 0 0 65px #ba86ff72;
+  opacity: .48;
+}
+.galaxy-theme #plannerHeader::after {
+  width: 380px;
+  height: 105px;
+  right: 0;
+  top: 19px;
+  transform: rotate(-23deg);
+  border: 2px solid #a6ecf962;
+  border-radius: 50%;
+  box-shadow: 0 0 24px #98b7fa33;
+}
+.galaxy-theme #accountTitle {
+  margin: 6px 0;
+  font-size: clamp(27px, 5vw, 46px);
+  letter-spacing: -.045em;
+}
+.galaxy-theme #today { color: var(--galaxy-ice); }
+.galaxy-theme :is(.panel,.stat,.day-nav,dialog) {
+  background: var(--galaxy-surface);
+  color: var(--galaxy-text);
+  border-color: var(--galaxy-line);
+}
+.galaxy-theme :is(.panel,.day-nav,.stat) { box-shadow: 0 8px 23px #07091b52; }
+.galaxy-theme .day-nav { border-top: 2px solid #89c5fd; }
+.galaxy-theme .tests-panel { border-top: 2px solid #bca0ff; }
+.galaxy-theme .side { border-top: 2px solid #85dfed; }
+.galaxy-theme .stat strong { color: var(--galaxy-ice); }
+.galaxy-theme .stat:nth-child(2) strong { color: #ffc4db; }
+.galaxy-theme .stat:nth-child(3) strong { color: var(--galaxy-lavender); }
+.galaxy-theme :is(.muted,.meta,.note,.date-note,.count,.empty,.test-empty,.test-note,.done .taskname) {
+  color: var(--galaxy-muted);
+}
+.galaxy-theme .empty b { color: var(--galaxy-text); }
+.galaxy-theme :is(button,input,select,textarea) {
+  background: var(--galaxy-control);
+  border-color: var(--galaxy-line);
+  color: var(--galaxy-text);
+}
+.galaxy-theme :is(input,textarea)::placeholder { color: var(--galaxy-muted); opacity: 1; }
+.galaxy-theme :is(button,input,select,textarea):focus-visible {
+  outline: 2px solid var(--galaxy-ice);
+  outline-offset: 2px;
+}
+.galaxy-theme :is(button,input,textarea):disabled { opacity: .65; }
+.galaxy-theme input[type=checkbox] { accent-color: #afd4ff; }
+.galaxy-theme :is(.primary,.week button.active,.view-links button.active,.side button.active) {
+  background: var(--galaxy-accent);
+  border-color: #beaaff;
+  color: #151733;
+}
+.galaxy-theme .week button.is-today:not(.active) { border-color: #9aeefa; }
+.galaxy-theme :is(.side button.active .count,.week button.active .test-marker) { color: #293358; }
+.galaxy-theme :is(.weekday,.day-count) { opacity: 1; }
+.galaxy-theme .test-marker { color: #ffe0a5; }
+.galaxy-theme .task,
+.galaxy-theme .test-row { border-top-color: #3f4870; }
+.galaxy-theme :is(#addClass,#renameClasses) { color: var(--galaxy-ice) !important; }
+.galaxy-theme :is(.tag,.test-date) {
+  background: #292b51 !important;
+  color: #e2d4ff !important;
+  border-color: #656698;
+}
+.galaxy-theme .test-countdown { background: #343058; color: #e4d6ff; }
+.galaxy-theme .test-countdown.soon { background: #493229; color: #ffdfa6; }
+.galaxy-theme .test-countdown.now { background: #4e2645; color: #ffd4e4; }
+.galaxy-theme :is(.late,.warn,.high-task .taskname) { color: #ffc0d3; }
+.galaxy-theme .high-task { border-left-color: #f9a1c4 !important; box-shadow: none; }
+.galaxy-theme :is(.progress,.ships-track) { background: #353d66; }
+.galaxy-theme :is(.progress i,.ships-track i) { background: var(--galaxy-accent); }
+.galaxy-theme .ships-progress {
+  background: linear-gradient(115deg, #252653, #342455);
+  color: var(--galaxy-text);
+  border-color: #726cad;
+}
+.galaxy-theme .ships-progress.ready { background: linear-gradient(115deg, #133b53, #254966); }
+.galaxy-theme :is(.ships-kicker,.ships-detail) { color: var(--galaxy-muted); }
+.galaxy-theme :is(.ships-title strong,.ships-progress.ready .ships-title strong,.ships-icon) { color: var(--galaxy-ice); }
+.galaxy-theme dialog::backdrop { background: #080b22c9; }
+.galaxy-theme #priorityBanner { background: #42253c; border-color: #a76889; color: #ffdaea; }
+.galaxy-theme #chatLog { background: #0d1028; border-color: var(--galaxy-line); }
+.galaxy-theme .chat-bubble { background: #273557; color: #f4f2ff; }
+.galaxy-theme .chat-bubble.mine { background: #413565; color: #f4f2ff; }
+.galaxy-theme .chat-bubble small { color: #ddd7f7; }
+
 </style></head><body class="ambient-open mode-amber"><div id="cockpitView" aria-hidden="true"></div><section id="loginScreen" class="login-screen"><div class="login-card"><div class="login-mark">CONTROL / DECK</div><h1 id="loginTitle">Your workspace.</h1><p id="loginDescription" class="muted">Sign in with your approved Control Deck account.</p><form id="loginForm"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="username" required><label for="loginPassword">Password</label><input type="password" id="loginPassword" autocomplete="current-password" required><button class="primary" type="submit" id="loginSubmit">Sign in</button></form><form id="inviteForm" hidden>
   <label for="invitePassword">New password</label>
   <input id="invitePassword" type="password" autocomplete="new-password" required>
@@ -353,8 +488,10 @@ function applyAccountTheme(displayName = '') {
   const name = displayName.trim().toLowerCase();
   const racing = name === 'cooper';
   const holiday = name === 'stella';
+  const galaxy = name === 'jonah';
   document.body.classList.toggle('race-theme', racing);
   document.body.classList.toggle('holiday-theme', holiday);
+  document.body.classList.toggle('galaxy-theme', galaxy);
   $('plannerHeader').classList.toggle('holiday-hero', holiday);
   $('plannerSubtitle').textContent = racing
     ? 'Minimal planner • adjustable lighting'
