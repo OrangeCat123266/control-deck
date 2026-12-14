@@ -574,7 +574,7 @@ body.quest-theme::after {
   pointer-events: none;
   background:
     linear-gradient(180deg, #0c181459, #0c18147d),
-    url("https://cdn.wynncraft.com/nextgen/poll/895/assets/936d7d52-b75c-4a68-ae0b-c362fa56a5ba.png") center / contain no-repeat,
+    url("https://cdn.wynncraft.com/nextgen/poll/895/assets/936d7d52-b75c-4a68-ae0b-c362fa56a5ba.png") center var(--sovereigns-position, 0%) / cover no-repeat,
     #18271e;
 }
 .quest-theme #plannerHeader {
@@ -701,6 +701,17 @@ void prepareInvite();
 $('cloudRefresh').onclick=async()=>{if(!uid||writing)return;if(dirty&&!conflict){await flush();if(dirty)return;}if(conflict&&!confirm('Replace unsaved local changes with the latest cloud copy? Export a backup first if you need to keep them.'))return;try{await fetchPlanner()}catch(e){saveStatus.textContent='Could not refresh cloud data.';}};
 window.addEventListener('beforeunload',e=>{if(ready&&(dirty||writing)){e.preventDefault();e.returnValue='';}});
 
+function updateSovereignsPosition() {
+  if (!document.body.classList.contains('quest-theme')) return;
+  const page = document.scrollingElement;
+  const distance = page.scrollHeight - page.clientHeight;
+  const progress = distance > 0 ? Math.max(0, Math.min(1, page.scrollTop / distance)) : 0;
+  document.body.style.setProperty('--sovereigns-position', (progress * 100) + '%');
+}
+
+window.addEventListener('scroll', updateSovereignsPosition, {passive: true});
+window.addEventListener('resize', updateSovereignsPosition);
+
 function applyAccountTheme(displayName = '') {
   const name = displayName.trim().toLowerCase();
   const racing = name === 'cooper';
@@ -711,6 +722,7 @@ function applyAccountTheme(displayName = '') {
   document.body.classList.toggle('holiday-theme', holiday);
   document.body.classList.toggle('galaxy-theme', galaxy);
   document.body.classList.toggle('quest-theme', quest);
+  if (quest) requestAnimationFrame(updateSovereignsPosition);
   $('weeklyProgressLabel').textContent = quest ? 'Weekly quest progress' : 'CONTROL DECK • WEEKLY PROGRESS';
   $('plannerHeader').classList.toggle('holiday-hero', holiday);
   $('plannerSubtitle').textContent = racing
