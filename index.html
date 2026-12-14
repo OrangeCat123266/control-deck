@@ -877,17 +877,9 @@ body.winter-theme::after {
 .cooper-christmas #plannerHeader .garland i:nth-child(4n+2) { --bulb: #ffdd79 !important; }
 .cooper-christmas #plannerHeader .garland i:nth-child(4n+3) { --bulb: #8cf5b4 !important; }
 .cooper-christmas #plannerHeader .garland i:nth-child(4n+4) { --bulb: #9edfff !important; }
-body.cooper-christmas {
-  --snow-edge: clamp(16px, calc((100vw - 1160px) / 2 + 12px), 128px);
-  background:
-    linear-gradient(90deg, #254e76 0 var(--snow-edge),
-      transparent calc(var(--snow-edge) + 14px) calc(100% - var(--snow-edge) - 14px),
-      #254e76 calc(100% - var(--snow-edge)) 100%),
-    radial-gradient(ellipse at 94% 2%, #f8fdff, transparent 48%),
-    linear-gradient(145deg,#dcecf8,#eef5fc 48%,#d9e8f6);
-}
 .cooper-christmas #plannerHeader::before { display: none; }
 body.cooper-christmas::after {
+  clip-path: inset(0 max(16px, calc((100% - 1120px) / 2)));
   content: '';
   position: fixed;
   inset: 0;
