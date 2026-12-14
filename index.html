@@ -561,21 +561,33 @@ body.quest-theme {
   color: #ffe0a0;
   font-size: 12px;
 }
+
+body.quest-theme {
+  isolation: isolate;
+  background: #101a15;
+}
+body.quest-theme::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #0c181459, #0c18147d),
+    url("https://cdn.wynncraft.com/nextgen/poll/895/assets/a96ab60c-7c99-41fd-b8cb-4f68c9a75887.jpg") center 42% / cover no-repeat,
+    #18271e;
+}
+.quest-theme #plannerHeader {
+  background: #15291dd9;
+}
 .quest-theme #plannerHeader::before {
-  background-image:
-    linear-gradient(90deg, #102019 5%, #102019f2 35%, #10201948 70%, #10201920),
-    url("https://cdn.wynncraft.com/nextgen/poll/895/assets/a96ab60c-7c99-41fd-b8cb-4f68c9a75887.jpg"),
-    linear-gradient(120deg,#12291f,#405743);
-  background-position: center, right 43%, center;
-  background-size: cover, min(68%, 720px) auto, cover;
-  background-repeat: no-repeat;
-  image-rendering: auto;
+  display: none;
+}
+.quest-theme :is(.panel,.stat,.day-nav) {
+  background-color: #1b2b24ed;
 }
 @media (max-width: 650px) {
-  .quest-theme #plannerHeader::before {
-    background-size: cover, 100% auto, cover;
-    background-position: center, center 36%, center;
-  }
+  body.quest-theme::after { background-position: center, center 35%, center; }
 }
 </style></head><body class="ambient-open mode-amber"><div id="cockpitView" aria-hidden="true"></div><section id="loginScreen" class="login-screen"><div class="login-card"><div class="login-mark">CONTROL / DECK</div><h1 id="loginTitle">Your workspace.</h1><p id="loginDescription" class="muted">Sign in with your approved Control Deck account.</p><form id="loginForm"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="username" required><label for="loginPassword">Password</label><input type="password" id="loginPassword" autocomplete="current-password" required><button class="primary" type="submit" id="loginSubmit">Sign in</button></form><form id="inviteForm" hidden>
   <label for="invitePassword">New password</label>
