@@ -838,6 +838,47 @@ body.winter-theme::after {
   to { background-position: 113px 218px, -157px 447px; }
 }
 
+
+body.cooper-christmas {
+  background: radial-gradient(ellipse at 100% 0%,#d7ebff,transparent 54%),
+    linear-gradient(145deg,#e3f2e9,#f9eee3 55%,#daeaf3);
+}
+.cooper-christmas #plannerHeader {
+  background: radial-gradient(ellipse at 90% 6%,#287267,transparent 64%),
+    linear-gradient(118deg,#103d32,#19483e 54%,#243d50);
+}
+.cooper-christmas #plannerHeader .garland {
+  height: 45px;
+  border-top-color: #0f2e27;
+}
+.cooper-christmas #plannerHeader .garland i {
+  height: 18px;
+  box-shadow: 0 0 10px var(--bulb), 0 3px 18px var(--bulb);
+}
+.cooper-christmas #plannerHeader .garland i:nth-child(4n+1) { --bulb: #ff727b !important; }
+.cooper-christmas #plannerHeader .garland i:nth-child(4n+2) { --bulb: #ffdd79 !important; }
+.cooper-christmas #plannerHeader .garland i:nth-child(4n+3) { --bulb: #8cf5b4 !important; }
+.cooper-christmas #plannerHeader .garland i:nth-child(4n+4) { --bulb: #9edfff !important; }
+body.cooper-christmas::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: .55;
+  background:
+    radial-gradient(2px 2px at 14px 35px,#fff 80%,#7399ba65 100%,transparent) 0 0 / 113px 109px,
+    radial-gradient(1.5px 1.5px at 75px 72px,#fff 85%,transparent) 0 0 / 157px 149px,
+    radial-gradient(2.5px 2.5px at 55px 21px,#fff8 80%,transparent) 0 0 / 173px 167px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.cooper-christmas::after { animation: christmas-snowfall 14s linear infinite; }
+}
+@keyframes christmas-snowfall {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 113px 436px, -157px 447px, 173px 334px; }
+}
+
 </style></head><body class="ambient-open mode-amber"><div id="cockpitView" aria-hidden="true"></div><section id="loginScreen" class="login-screen"><div class="login-card"><div class="login-mark">CONTROL / DECK</div><h1 id="loginTitle">Your workspace.</h1><p id="loginDescription" class="muted">Sign in with your approved Control Deck account.</p><form id="loginForm"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="username" required><label for="loginPassword">Password</label><input type="password" id="loginPassword" autocomplete="current-password" required><button class="primary" type="submit" id="loginSubmit">Sign in</button></form><form id="inviteForm" hidden>
   <label for="invitePassword">New password</label>
   <input id="invitePassword" type="password" autocomplete="new-password" required>
@@ -871,7 +912,7 @@ async function openApprovedPlanner(user) {
   if (error || !member) throw new Error('This account is not approved for Control Deck.');
   await fetchPlanner();
   applyAccountTheme(member.display_name);
-  $('accountTitle').textContent = document.body.classList.contains('holiday-theme')
+  $('accountTitle').textContent = member.display_name.trim().toLowerCase() === 'stella'
     ? 'Stella’s Holiday Planner' : member.display_name + '’s Control Deck';
   login.hidden = true;
   workspace.hidden = false;
@@ -966,25 +1007,22 @@ window.addEventListener('resize', updateSovereignsPosition);
 
 function applyAccountTheme(displayName = '') {
   const name = displayName.trim().toLowerCase();
-  const racing = name === 'cooper';
+  const christmas = name === 'cooper';
   const holiday = name === 'stella';
   const galaxy = name === 'jonah';
   const quest = name === 'ethan';
   const winter = name === 'zaara';
-  document.body.classList.toggle('race-theme', racing);
-  document.body.classList.toggle('holiday-theme', holiday);
+  document.body.classList.remove('race-theme');
+  document.body.classList.toggle('cooper-christmas', christmas);
+  document.body.classList.toggle('holiday-theme', holiday || christmas);
   document.body.classList.toggle('galaxy-theme', galaxy);
   document.body.classList.toggle('quest-theme', quest);
   document.body.classList.toggle('winter-theme', winter);
   if (quest) requestAnimationFrame(updateSovereignsPosition);
   $('weeklyProgressLabel').textContent = quest ? 'Weekly quest progress' : 'CONTROL DECK • WEEKLY PROGRESS';
-  $('plannerHeader').classList.toggle('holiday-hero', holiday);
-  $('plannerSubtitle').textContent = racing
-    ? 'Minimal planner • adjustable lighting'
-    : holiday ? 'The Holiday Edition' : 'School planner';
-  $('cockpitView').setAttribute('aria-hidden', String(
-    !racing || !document.body.classList.contains('ambient-open')
-  ));
+  $('plannerHeader').classList.toggle('holiday-hero', holiday || christmas);
+  $('plannerSubtitle').textContent = holiday ? 'The Holiday Edition' : 'School planner';
+  $('cockpitView').setAttribute('aria-hidden', 'true');
 }
 
 $('signOut').onclick=async()=>{if(writing){alert('Cloud save in progress. Try again after it finishes.');return;}if(dirty&&!conflict)await flush();if(dirty&&!confirm('There are unsaved changes. Export a backup first if needed. Sign out anyway?'))return;ready=false;clearTimeout(timer);stopChat();stopMessageBadge();if($('chatDialog').open)$('chatDialog').close();workspace.hidden=true;applyAccountTheme();applyState({});deckStore.clear();$('accountTitle').textContent='Control Deck';$('chatLog').replaceChildren();$('chatContact').replaceChildren();$('chatText').value='';$('loginEmail').value='';contacts=[];blocked.clear();uid=null;dirty=false;conflict=false;try{await api.auth.signOut({scope:'local'});}finally{login.hidden=false;loginStatus.textContent='Signed out.';}};
@@ -993,7 +1031,7 @@ const medaccoContact = {user_id: 'medacco-bot', display_name: 'Medacco Bot'};
 const reminderHour = 60 * 60 * 1000;
 
 function loadMedaccoReminders(who) {
-  if (!document.body.matches('.holiday-theme, .galaxy-theme')) return null;
+  if (!document.body.matches('.holiday-theme:not(.cooper-christmas), .galaxy-theme')) return null;
   const key = 'controlDeckMedaccoReminders:' + who;
   let times = [];
   try {
