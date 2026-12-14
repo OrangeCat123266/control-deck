@@ -120,11 +120,11 @@ body.holiday-theme .holiday-pill{display:inline-block;font-weight:700;font-size:
 body.holiday-theme .hero-actions{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
 body.holiday-theme .tree-art{width:132px;height:112px;margin-top:-10px}
 body.holiday-theme .hero-actions .primary{background:#f4bfd0;color:#60203d;border:1px solid #ffe0e8;padding:11px 19px;box-shadow:0 3px 0 #ad6684}
-body.holiday-theme .garland{position:absolute;top:0;left:0;right:0;height:38px;display:flex;justify-content:space-around;align-items:flex-start;pointer-events:none;padding:0 10px;z-index:2;border-top:5px solid #123a31}
-body.holiday-theme .garland i{position:relative;margin-top:var(--drop);width:10px;height:16px;border-radius:40% 40% 48% 48%;background:var(--bulb);box-shadow:0 0 10px var(--bulb);transform:rotate(-8deg)}
-body.holiday-theme .garland i:nth-child(even){transform:rotate(8deg)}
-body.holiday-theme .garland i:before{content:'';position:absolute;top:-4px;left:2px;width:6px;height:5px;background:#153c34;border-radius:1px}
-body.holiday-theme .garland i:after{content:'';position:absolute;top:3px;left:3px;width:2px;height:5px;background:#fff9;border-radius:4px}
+body:is(.holiday-theme,.cooper-christmas) .garland{position:absolute;top:0;left:0;right:0;height:38px;display:flex;justify-content:space-around;align-items:flex-start;pointer-events:none;padding:0 10px;z-index:2;border-top:5px solid #123a31}
+body:is(.holiday-theme,.cooper-christmas) .garland i{position:relative;margin-top:var(--drop);width:10px;height:16px;border-radius:40% 40% 48% 48%;background:var(--bulb);box-shadow:0 0 10px var(--bulb);transform:rotate(-8deg)}
+body:is(.holiday-theme,.cooper-christmas) .garland i:nth-child(even){transform:rotate(8deg)}
+body:is(.holiday-theme,.cooper-christmas) .garland i:before{content:'';position:absolute;top:-4px;left:2px;width:6px;height:5px;background:#153c34;border-radius:1px}
+body:is(.holiday-theme,.cooper-christmas) .garland i:after{content:'';position:absolute;top:3px;left:3px;width:2px;height:5px;background:#fff9;border-radius:4px}
 body.holiday-theme .primary{background:#a52f55;color:#fff;border:1px solid #94264a;font-weight:700}
 body.holiday-theme .panel,body.holiday-theme .stat,body.holiday-theme .day-nav{background:#fffefa;border:1px solid var(--line);box-shadow:0 5px 18px #60463409;border-radius:18px}
 body.holiday-theme .day-nav{border-top:4px solid #91c5ac}
@@ -191,7 +191,7 @@ body.holiday-theme .holiday-kicker{font-size:9px}
 body.holiday-theme .hero-sub{font-size:12px}
 body.holiday-theme .hero-actions .primary{padding:9px 10px;font-size:12px;white-space:nowrap}
 body.holiday-theme .tree-art{width:82px;height:78px}
-body.holiday-theme .garland i:nth-child(2n){display:none}
+body:is(.holiday-theme,.cooper-christmas) .garland i:nth-child(2n){display:none}
 body.holiday-theme .holiday-pill{font-size:11px}
 body.holiday-theme .stat .muted{font-size:11px}
 body.holiday-theme .ships-progress{padding:16px}
@@ -839,15 +839,33 @@ body.winter-theme::after {
 }
 
 
-body.cooper-christmas {
-  background: radial-gradient(ellipse at 100% 0%,#d7ebff,transparent 54%),
-    linear-gradient(145deg,#e3f2e9,#f9eee3 55%,#daeaf3);
-}
 .cooper-christmas #plannerHeader {
-  background: radial-gradient(ellipse at 90% 6%,#287267,transparent 64%),
-    linear-gradient(118deg,#103d32,#19483e 54%,#243d50);
+  padding-top: max(54px, 4vw);
+  padding-bottom: max(36px, 4vw);
+}
+.cooper-christmas #plannerHeader::after {
+  inset: auto 0 0;
+  height: 31px;
+  clip-path: none;
+  background:
+    radial-gradient(ellipse 44% 30px at 0% 110%, #f8fdff 98%, transparent),
+    radial-gradient(ellipse 39% 25px at 82% 108%, #f1f9ff 98%, transparent),
+    radial-gradient(ellipse 30% 18px at 37% 110%, #b9ddec 98%, transparent),
+    radial-gradient(ellipse 20% 22px at 100% 110%, #b9ddec 98%, transparent);
+}
+.cooper-christmas #workspace::after {
+  content: '';
+  display: block;
+  pointer-events: none;
+  height: 35px;
+  margin-top: 16px;
+  background:
+    radial-gradient(ellipse 38% 32px at 10% 110%, #f8fdff 98%, transparent),
+    radial-gradient(ellipse 35% 25px at 92% 107%, #f5fbff 98%, transparent),
+    radial-gradient(ellipse 40% 16px at 48% 100%, #c7e3f2 98%, transparent);
 }
 .cooper-christmas #plannerHeader .garland {
+  display: flex;
   height: 45px;
   border-top-color: #0f2e27;
 }
@@ -1014,13 +1032,13 @@ function applyAccountTheme(displayName = '') {
   const winter = name === 'zaara';
   document.body.classList.remove('race-theme');
   document.body.classList.toggle('cooper-christmas', christmas);
-  document.body.classList.toggle('holiday-theme', holiday || christmas);
+  document.body.classList.toggle('holiday-theme', holiday);
   document.body.classList.toggle('galaxy-theme', galaxy);
   document.body.classList.toggle('quest-theme', quest);
-  document.body.classList.toggle('winter-theme', winter);
+  document.body.classList.toggle('winter-theme', winter || christmas);
   if (quest) requestAnimationFrame(updateSovereignsPosition);
   $('weeklyProgressLabel').textContent = quest ? 'Weekly quest progress' : 'CONTROL DECK • WEEKLY PROGRESS';
-  $('plannerHeader').classList.toggle('holiday-hero', holiday || christmas);
+  $('plannerHeader').classList.toggle('holiday-hero', holiday);
   $('plannerSubtitle').textContent = holiday ? 'The Holiday Edition' : 'School planner';
   $('cockpitView').setAttribute('aria-hidden', 'true');
 }
@@ -1031,7 +1049,7 @@ const medaccoContact = {user_id: 'medacco-bot', display_name: 'Medacco Bot'};
 const reminderHour = 60 * 60 * 1000;
 
 function loadMedaccoReminders(who) {
-  if (!document.body.matches('.holiday-theme:not(.cooper-christmas), .galaxy-theme')) return null;
+  if (!document.body.matches('.holiday-theme, .galaxy-theme')) return null;
   const key = 'controlDeckMedaccoReminders:' + who;
   let times = [];
   try {
