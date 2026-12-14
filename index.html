@@ -880,8 +880,9 @@ body.winter-theme::after {
 body.cooper-christmas {
   --snow-edge: clamp(16px, calc((100vw - 1160px) / 2 + 12px), 128px);
   background:
-    linear-gradient(90deg, #254e76 0, transparent var(--snow-edge),
-      transparent calc(100% - var(--snow-edge)), #254e76 100%),
+    linear-gradient(90deg, #254e76 0 var(--snow-edge),
+      transparent var(--snow-edge) calc(100% - var(--snow-edge)),
+      #254e76 calc(100% - var(--snow-edge)) 100%),
     radial-gradient(ellipse at 94% 2%, #f8fdff, transparent 48%),
     linear-gradient(145deg,#dcecf8,#eef5fc 48%,#d9e8f6);
 }
