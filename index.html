@@ -503,8 +503,53 @@ function applyAccountTheme(displayName = '') {
 
 $('signOut').onclick=async()=>{if(writing){alert('Cloud save in progress. Try again after it finishes.');return;}if(dirty&&!conflict)await flush();if(dirty&&!confirm('There are unsaved changes. Export a backup first if needed. Sign out anyway?'))return;ready=false;clearTimeout(timer);stopChat();stopMessageBadge();if($('chatDialog').open)$('chatDialog').close();workspace.hidden=true;applyAccountTheme();applyState({});deckStore.clear();$('accountTitle').textContent='Control Deck';$('chatLog').replaceChildren();$('chatContact').replaceChildren();$('chatText').value='';$('loginEmail').value='';contacts=[];blocked.clear();uid=null;dirty=false;conflict=false;try{await api.auth.signOut({scope:'local'});}finally{login.hidden=false;loginStatus.textContent='Signed out.';}};
 function chatNotice(text){$('chatStatus').textContent=text;}
-async function loadContacts(){const a=await api.from('cd_members').select('user_id,display_name').neq('user_id',uid);if(a.error)throw a.error;const b=await api.from('cd_blocks').select('blocked').eq('blocker',uid);if(b.error)throw b.error;blocked=new Set(b.data.map(x=>x.blocked));contacts=a.data;const old=$('chatContact').value;$('chatContact').replaceChildren(...contacts.map(c=>new Option(c.display_name,c.user_id)));if(contacts.some(c=>c.user_id===old))$('chatContact').value=old;}
-async function refreshChat(){const seq=++chatSeq,who=uid,other=$('chatContact').value;if(!who||!$('chatDialog').open)return;const log=$('chatLog');$('chatSend').disabled=!other||blocked.has(other)||sending;$('chatBlock').disabled=!other;$('chatBlock').textContent=blocked.has(other)?'Unblock contact':'Block contact';if(!other){log.replaceChildren();chatNotice('No approved contacts yet. Ask the administrator to add one.');return;}try{const {data,error}=await api.from('cd_messages').select('id,sender,recipient,body,created_at').or(`and(sender.eq.${who},recipient.eq.${other}),and(sender.eq.${other},recipient.eq.${who})`).order('created_at',{ascending:false}).limit(100);if(error)throw error;if(seq!==chatSeq||who!==uid||other!==$('chatContact').value||!$('chatDialog').open)return;const bottom=log.scrollHeight-log.scrollTop-log.clientHeight<45;const oldTop=log.scrollTop;log.replaceChildren();for(const m of data.reverse()){const bubble=el('div',m.body,'chat-bubble'+(m.sender===who?' mine':''));bubble.append(el('small',new Date(m.created_at).toLocaleString()));log.append(bubble);}if(bottom||!oldTop)log.scrollTop=log.scrollHeight;else log.scrollTop=oldTop;markConversationRead(who,other,data);chatNotice(blocked.has(other)?'Contact blocked. You cannot send or receive new messages.':data.length?'Showing latest '+data.length+' messages.':'No messages yet.');}catch(e){if(seq===chatSeq)chatNotice('Could not load messages. Try Refresh.');}}
+const medaccoContact = {user_id: 'medacco-bot', display_name: 'Medacco Bot'};
+const reminderHour = 60 * 60 * 1000;
+
+function loadMedaccoReminders(who) {
+  if (!document.body.matches('.holiday-theme, .galaxy-theme')) return null;
+  const key = 'controlDeckMedaccoReminders:' + who;
+  let times = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(saved)) times = saved.filter(Number.isFinite).slice(-24);
+  } catch {}
+  return {key, times};
+}
+
+function addMedaccoReminder(reminders, now = Date.now()) {
+  if (!reminders) return false;
+  const last = reminders.times.at(-1);
+  if (last !== undefined && now - last < reminderHour) return false;
+  reminders.times.push(now);
+  reminders.times = reminders.times.slice(-24);
+  try { localStorage.setItem(reminders.key, JSON.stringify(reminders.times)); } catch {}
+  return true;
+}
+
+function showMedaccoConversation(log, reminders) {
+  const bottom = log.scrollHeight - log.scrollTop - log.clientHeight < 45;
+  const oldTop = log.scrollTop;
+  log.replaceChildren(...reminders.times.map(time => {
+    const bubble = el('div', 'Time to do some schoolwork. Pick one task from your planner and get started!', 'chat-bubble');
+    bubble.append(el('small', new Date(time).toLocaleString()));
+    return bubble;
+  }));
+  log.scrollTop = bottom || !oldTop ? log.scrollHeight : oldTop;
+  chatNotice('Hourly reminders from Medacco Bot.');
+}
+
+async function loadContacts(){const a=await api.from('cd_members').select('user_id,display_name').neq('user_id',uid);if(a.error)throw a.error;const b=await api.from('cd_blocks').select('blocked').eq('blocker',uid);if(b.error)throw b.error;blocked=new Set(b.data.map(x=>x.blocked));contacts=messageBadge?.medacco?[...a.data,medaccoContact]:a.data;const old=$('chatContact').value;$('chatContact').replaceChildren(...contacts.map(c=>new Option(c.display_name,c.user_id)));if(contacts.some(c=>c.user_id===old))$('chatContact').value=old;}
+async function refreshChat(){const seq=++chatSeq,who=uid,other=$('chatContact').value;if(!who||!$('chatDialog').open)return;const log=$('chatLog');
+  const reminders = other === medaccoContact.user_id ? messageBadge?.medacco : null;
+  $('chatForm').hidden = Boolean(reminders);
+  $('chatBlock').hidden = Boolean(reminders);
+  if (reminders) {
+    addMedaccoReminder(reminders);
+    showMedaccoConversation(log, reminders);
+    return;
+  }
+  $('chatSend').disabled=!other||blocked.has(other)||sending;$('chatBlock').disabled=!other;$('chatBlock').textContent=blocked.has(other)?'Unblock contact':'Block contact';if(!other){log.replaceChildren();chatNotice('No approved contacts yet. Ask the administrator to add one.');return;}try{const {data,error}=await api.from('cd_messages').select('id,sender,recipient,body,created_at').or(`and(sender.eq.${who},recipient.eq.${other}),and(sender.eq.${other},recipient.eq.${who})`).order('created_at',{ascending:false}).limit(100);if(error)throw error;if(seq!==chatSeq||who!==uid||other!==$('chatContact').value||!$('chatDialog').open)return;const bottom=log.scrollHeight-log.scrollTop-log.clientHeight<45;const oldTop=log.scrollTop;log.replaceChildren();for(const m of data.reverse()){const bubble=el('div',m.body,'chat-bubble'+(m.sender===who?' mine':''));bubble.append(el('small',new Date(m.created_at).toLocaleString()));log.append(bubble);}if(bottom||!oldTop)log.scrollTop=log.scrollHeight;else log.scrollTop=oldTop;markConversationRead(who,other,data);chatNotice(blocked.has(other)?'Contact blocked. You cannot send or receive new messages.':data.length?'Showing latest '+data.length+' messages.':'No messages yet.');}catch(e){if(seq===chatSeq)chatNotice('Could not load messages. Try Refresh.');}}
 let messageBadge = null;
 
 function setMessageBadge(unread) {
@@ -537,6 +582,7 @@ function startMessageBadge(who) {
   const state = {
     key, who,
     since: Number.isFinite(saved?.since) ? saved.since : Date.now(),
+    medacco: loadMedaccoReminders(who),
     read: saved?.read && typeof saved.read === 'object' ? saved.read : {},
     timer: null,
     checking: false,
@@ -544,7 +590,13 @@ function startMessageBadge(who) {
   };
   messageBadge = state;
   saveMessageReads(state);
-  state.timer = setInterval(checkMessageBadge, 12000);
+  addMedaccoReminder(state.medacco);
+  state.timer = setInterval(() => {
+    if (addMedaccoReminder(state.medacco) && $('chatContact').value === medaccoContact.user_id) {
+      void refreshChat();
+    }
+    void checkMessageBadge();
+  }, 12000);
   channel = api.channel('cd-chat-' + who)
     .on('postgres_changes', {
       event: 'INSERT', schema: 'public', table: 'cd_messages', filter: 'recipient=eq.' + who
@@ -631,8 +683,8 @@ setMessageBadge(false);
 function stopChat(){chatSeq++;clearInterval(chatTimer);chatTimer=null;}
 $('chatOpen').onclick=async()=>{if(!uid)return;$('chatDialog').showModal();chatNotice('Loading contacts…');$('chatLog').replaceChildren();$('chatSend').disabled=true;try{await loadContacts();if(!$('chatDialog').open)return;await refreshChat();if($('chatDialog').open)chatTimer=setInterval(refreshChat,12000);}catch(e){chatNotice('Could not load approved contacts.');}};
 $('chatClose').onclick=()=>$('chatDialog').close();$('chatDialog').addEventListener('close',stopChat);$('chatRefresh').onclick=async()=>{try{await loadContacts();await refreshChat()}catch(e){chatNotice('Could not refresh contacts.');}};$('chatContact').onchange=()=>{$('chatLog').replaceChildren();$('chatText').value='';refreshChat();};
-$('chatForm').onsubmit=async e=>{e.preventDefault();const who=uid,other=$('chatContact').value,body=$('chatText').value.trim();if(!who||!other||!body||sending||blocked.has(other))return;sending=true;$('chatSend').disabled=true;try{const {error}=await api.from('cd_messages').insert({sender:who,recipient:other,body});if(error)throw error;$('chatText').value='';await refreshChat();}catch(e){chatNotice('Message not sent. Check your connection or contact permissions.');}finally{sending=false;$('chatSend').disabled=!$('chatContact').value||blocked.has($('chatContact').value);}};
-$('chatBlock').onclick=async()=>{const other=$('chatContact').value;if(!other||!uid)return;const isBlocked=blocked.has(other);if(!confirm(isBlocked?'Unblock this contact?':'Block this contact from sending or receiving new messages with you?'))return;const r=isBlocked?await api.from('cd_blocks').delete().eq('blocker',uid).eq('blocked',other):await api.from('cd_blocks').insert({blocker:uid,blocked:other});if(r.error){chatNotice('Could not change block settings.');return;}await loadContacts();await refreshChat();};
+$('chatForm').onsubmit=async e=>{e.preventDefault();const who=uid,other=$('chatContact').value,body=$('chatText').value.trim();if(!who||!other||other===medaccoContact.user_id||!body||sending||blocked.has(other))return;sending=true;$('chatSend').disabled=true;try{const {error}=await api.from('cd_messages').insert({sender:who,recipient:other,body});if(error)throw error;$('chatText').value='';await refreshChat();}catch(e){chatNotice('Message not sent. Check your connection or contact permissions.');}finally{sending=false;$('chatSend').disabled=!$('chatContact').value||blocked.has($('chatContact').value);}};
+$('chatBlock').onclick=async()=>{const other=$('chatContact').value;if(!other||!uid||other===medaccoContact.user_id)return;const isBlocked=blocked.has(other);if(!confirm(isBlocked?'Unblock this contact?':'Block this contact from sending or receiving new messages with you?'))return;const r=isBlocked?await api.from('cd_blocks').delete().eq('blocker',uid).eq('blocked',other):await api.from('cd_blocks').insert({blocker:uid,blocked:other});if(r.error){chatNotice('Could not change block settings.');return;}await loadContacts();await refreshChat();};
 })();
 
 </script></body></html>
