@@ -574,7 +574,7 @@ body.quest-theme::after {
   pointer-events: none;
   background:
     linear-gradient(180deg, #0c181459, #0c18147d),
-    url("https://cdn.wynncraft.com/nextgen/poll/895/assets/936d7d52-b75c-4a68-ae0b-c362fa56a5ba.png") center 42% / cover no-repeat,
+    url("https://cdn.wynncraft.com/nextgen/poll/895/assets/936d7d52-b75c-4a68-ae0b-c362fa56a5ba.png") center / contain no-repeat,
     #18271e;
 }
 .quest-theme #plannerHeader {
@@ -585,9 +585,6 @@ body.quest-theme::after {
 }
 .quest-theme :is(.panel,.stat,.day-nav) {
   background-color: #1b2b24ad;
-}
-@media (max-width: 650px) {
-  body.quest-theme::after { background-position: center, center 35%, center; }
 }
 </style></head><body class="ambient-open mode-amber"><div id="cockpitView" aria-hidden="true"></div><section id="loginScreen" class="login-screen"><div class="login-card"><div class="login-mark">CONTROL / DECK</div><h1 id="loginTitle">Your workspace.</h1><p id="loginDescription" class="muted">Sign in with your approved Control Deck account.</p><form id="loginForm"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="username" required><label for="loginPassword">Password</label><input type="password" id="loginPassword" autocomplete="current-password" required><button class="primary" type="submit" id="loginSubmit">Sign in</button></form><form id="inviteForm" hidden>
   <label for="invitePassword">New password</label>
