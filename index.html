@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Control Deck Online</title><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Control Deck Online</title><link id="tabIcon" rel="icon" type="image/svg+xml"><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#182337;font:15px system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button,input,select,textarea{border:1px solid #dce1e9;border-radius:9px;padding:10px 12px;background:white;color:inherit}button:hover{filter:brightness(.96)}.shell{max-width:1160px;margin:auto;padding:32px 24px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}h1{font-size:30px;letter-spacing:-1.3px;margin:4px 0}h2{font-size:18px;margin:0 0 16px}.muted{color:#68768b;font-size:13px}.primary{background:#253b64;color:white;border:0;font-weight:600}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.stat,.panel{background:white;border:1px solid #e3e7ee;border-radius:15px;padding:20px}.stat strong{display:block;font-size:29px;margin-top:7px}.layout{display:grid;grid-template-columns:240px 1fr;gap:20px}.side button{display:flex;align-items:center;width:100%;text-align:left;margin:5px 0;border:0;background:transparent;gap:10px}.side button.active{background:#edf1f8;font-weight:650}.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}.count{margin-left:auto;color:#6d798b;font-size:12px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.toolbar input{flex:1;min-width:120px}.task{display:flex;align-items:flex-start;gap:12px;padding:16px 0;border-top:1px solid #edf0f4}.task input[type=checkbox]{width:20px;height:20px;accent-color:#253b64;cursor:pointer;flex-shrink:0}.taskbody{flex:1;min-width:0;overflow-wrap:anywhere}.taskname{font-weight:650;font-size:16px}.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;font-size:12px;color:#68768b}.tag{border-radius:6px;padding:4px 8px;font-weight:600}.late{color:#b42318;font-weight:600}.done .taskname{text-decoration:line-through;color:#8290a1}.actions{display:flex;gap:4px}.actions button{padding:5px 8px;border:0;background:#f4f6f9;font-size:12px}.empty{text-align:center;padding:45px 12px;color:#68768b}.empty b{display:block;color:#26364d;font-size:17px;margin-bottom:7px}dialog{width:min(480px,calc(100% - 24px));border:1px solid #e1e6ee;border-radius:18px;padding:24px;box-shadow:0 20px 80px #1c2c4933}dialog::backdrop{background:#17243d66}label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}form input,form select,form textarea{width:100%}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.note{white-space:pre-wrap;margin-top:8px;color:#536278;font-size:13px}.progress{height:6px;background:#edf0f5;border-radius:9px;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;background:#3a947a}.small{font-size:12px;margin-top:20px}.warn{color:#b42318}@media(max-width:650px){.shell{padding:20px 12px}.layout{grid-template-columns:1fr}.side{padding:12px}.side #classes{display:flex;flex-wrap:wrap;gap:3px}.side button{width:auto;margin:0;padding:8px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:23px}.panel{padding:15px}.top h1{font-size:25px}.count{margin-left:2px}}
 
 #priorityAlarm{width:min(560px,92vw);border:3px solid #ff554f;background:radial-gradient(circle at 50% 0%,#54131b 0%,#240b10 55%,#13070a 100%);color:#fff;text-align:center;padding:32px;box-shadow:0 0 24px #ff3c3566,0 0 70px #ff3c3588,0 0 120px #8f101599;overflow:hidden;animation:alarmShell .55s steps(2,end) infinite}#priorityAlarm::before{content:'';position:absolute;inset:-20%;background:repeating-linear-gradient(135deg,transparent 0 20px,#ff6e6833 20px 40px);mix-blend-mode:screen;animation:alarmSweep 1.6s linear infinite;pointer-events:none}#priorityAlarm::backdrop{background:radial-gradient(circle,#7e111dbb 0%,#28080de6 45%,#080304f5 100%);animation:backdropPulse .45s steps(2,end) infinite}.alarm-active::before{content:'';position:fixed;inset:0;background:radial-gradient(circle,#ff5c5540 0%,#ff221a18 40%,transparent 70%);pointer-events:none;z-index:9998;animation:screenAlert .42s steps(2,end) infinite}.alarm-active{animation:pageJolt .5s steps(2,end) infinite}.alarm-active main{filter:saturate(1.15) contrast(1.06)}#priorityAlarm .beacons{display:flex;justify-content:space-between;gap:18px;margin-bottom:24px}.beacon{height:16px;flex:1;border-radius:999px;background:linear-gradient(90deg,#4a0708 0%,#ff6158 50%,#4a0708 100%);animation:beacon .35s steps(2,end) infinite}.beacon:last-child{animation-delay:.175s}@keyframes beacon{0%,100%{opacity:.2;box-shadow:0 0 0 #ff5148,0 0 0 #ff5148}50%{opacity:1;box-shadow:0 0 18px #ff5148,0 0 46px #ff5148}}@keyframes alarmShell{0%,100%{transform:scale(1);box-shadow:0 0 24px #ff3c3566,0 0 70px #ff3c3588,0 0 120px #8f101599}50%{transform:scale(1.01);box-shadow:0 0 30px #ff6d66aa,0 0 100px #ff4745cc,0 0 150px #8f1015}}@keyframes alarmSweep{from{transform:translateX(-10%) translateY(-2%)}to{transform:translateX(10%) translateY(2%)}}@keyframes backdropPulse{0%,100%{opacity:1}50%{opacity:.88}}@keyframes screenAlert{0%,100%{opacity:0}50%{opacity:1}}@keyframes pageJolt{0%,100%{transform:none}50%{transform:translateX(.5px)}}#priorityAlarm h2{font-size:clamp(30px,6.5vw,48px);letter-spacing:.08em;color:#ff8f88;margin:12px 0;text-shadow:0 0 10px #ff564e,0 0 28px #ff564e}#priorityAlarm p{color:#ffd4d1;overflow-wrap:anywhere;position:relative;z-index:1}#priorityAlarm button{background:linear-gradient(180deg,#ff8d86 0%,#ff5148 55%,#d9342d 100%);color:#20090a;border:0;font-weight:900;padding:16px 26px;margin-top:20px;line-height:1.25;box-shadow:0 0 20px #ff514866;max-width:100%}#alarmSymbol{font-size:58px;color:#ff8f88;text-shadow:0 0 16px #ff564e,0 0 40px #ff564e;position:relative;z-index:1}.high-task{border-left:4px solid #e34d45!important;box-shadow:inset 0 0 0 1px #ffcfcc,0 0 0 1px #ffd7d3}.high-task .taskname{color:#9a1d19}#priorityBanner{background:linear-gradient(90deg,#fff0ef 0%,#ffd9d6 50%,#fff0ef 100%);color:#8f1814;border:1px solid #f4b4ae;border-radius:12px;padding:12px 16px;margin:0 0 16px;font-weight:800;animation:bannerFlash .75s steps(2,end) infinite}#priorityBanner[hidden]{display:none}@keyframes bannerFlash{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 18px #ff716a66}}@media(prefers-reduced-motion:reduce){#priorityAlarm,#priorityAlarm::before,#priorityAlarm::backdrop,.alarm-active::before,.alarm-active,#priorityBanner,.beacon{animation:none}}
@@ -268,6 +268,7 @@ async function openApprovedPlanner(user) {
     ? 'Stella’s Holiday Planner' : member.display_name + '’s Control Deck';
   login.hidden = true;
   workspace.hidden = false;
+  startMessageBadge(user.id);
 }
 
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginSubmit').disabled=true;loginStatus.textContent='Signing in…';try{const {data,error}=await api.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});$('loginPassword').value='';if(error)throw error;await openApprovedPlanner(data.user);}catch(e){ready=false;uid=null;await api.auth.signOut({scope:'local'}).catch(()=>{});loginStatus.textContent='Sign-in or database access failed. Check your account and approval. '+(e.message||'');}finally{$('loginSubmit').disabled=false;}};
@@ -360,12 +361,135 @@ function applyAccountTheme(displayName = '') {
   ));
 }
 
-$('signOut').onclick=async()=>{if(writing){alert('Cloud save in progress. Try again after it finishes.');return;}if(dirty&&!conflict)await flush();if(dirty&&!confirm('There are unsaved changes. Export a backup first if needed. Sign out anyway?'))return;ready=false;clearTimeout(timer);stopChat();if($('chatDialog').open)$('chatDialog').close();workspace.hidden=true;applyAccountTheme();applyState({});deckStore.clear();$('accountTitle').textContent='Control Deck';$('chatLog').replaceChildren();$('chatContact').replaceChildren();$('chatText').value='';$('loginEmail').value='';contacts=[];blocked.clear();uid=null;dirty=false;conflict=false;try{await api.auth.signOut({scope:'local'});}finally{login.hidden=false;loginStatus.textContent='Signed out.';}};
+$('signOut').onclick=async()=>{if(writing){alert('Cloud save in progress. Try again after it finishes.');return;}if(dirty&&!conflict)await flush();if(dirty&&!confirm('There are unsaved changes. Export a backup first if needed. Sign out anyway?'))return;ready=false;clearTimeout(timer);stopChat();stopMessageBadge();if($('chatDialog').open)$('chatDialog').close();workspace.hidden=true;applyAccountTheme();applyState({});deckStore.clear();$('accountTitle').textContent='Control Deck';$('chatLog').replaceChildren();$('chatContact').replaceChildren();$('chatText').value='';$('loginEmail').value='';contacts=[];blocked.clear();uid=null;dirty=false;conflict=false;try{await api.auth.signOut({scope:'local'});}finally{login.hidden=false;loginStatus.textContent='Signed out.';}};
 function chatNotice(text){$('chatStatus').textContent=text;}
 async function loadContacts(){const a=await api.from('cd_members').select('user_id,display_name').neq('user_id',uid);if(a.error)throw a.error;const b=await api.from('cd_blocks').select('blocked').eq('blocker',uid);if(b.error)throw b.error;blocked=new Set(b.data.map(x=>x.blocked));contacts=a.data;const old=$('chatContact').value;$('chatContact').replaceChildren(...contacts.map(c=>new Option(c.display_name,c.user_id)));if(contacts.some(c=>c.user_id===old))$('chatContact').value=old;}
-async function refreshChat(){const seq=++chatSeq,who=uid,other=$('chatContact').value;if(!who||!$('chatDialog').open)return;const log=$('chatLog');$('chatSend').disabled=!other||blocked.has(other)||sending;$('chatBlock').disabled=!other;$('chatBlock').textContent=blocked.has(other)?'Unblock contact':'Block contact';if(!other){log.replaceChildren();chatNotice('No approved contacts yet. Ask the administrator to add one.');return;}try{const {data,error}=await api.from('cd_messages').select('id,sender,recipient,body,created_at').or(`and(sender.eq.${who},recipient.eq.${other}),and(sender.eq.${other},recipient.eq.${who})`).order('created_at',{ascending:false}).limit(100);if(error)throw error;if(seq!==chatSeq||who!==uid||other!==$('chatContact').value||!$('chatDialog').open)return;const bottom=log.scrollHeight-log.scrollTop-log.clientHeight<45;const oldTop=log.scrollTop;log.replaceChildren();for(const m of data.reverse()){const bubble=el('div',m.body,'chat-bubble'+(m.sender===who?' mine':''));bubble.append(el('small',new Date(m.created_at).toLocaleString()));if(m.recipient===who){const report=el('button','Report');report.type='button';report.onclick=async()=>{const reason=prompt('Why are you reporting this message? (The administrator can review it.)');if(!reason?.trim())return;const r=await api.from('cd_reports').insert({reporter:who,message_id:m.id,reason:reason.trim().slice(0,1000)});chatNotice(r.error?'Could not submit report (it may already be reported).':'Report submitted to the project administrator.');};bubble.append(report);}log.append(bubble);}if(bottom||!oldTop)log.scrollTop=log.scrollHeight;else log.scrollTop=oldTop;chatNotice(blocked.has(other)?'Contact blocked. You cannot send or receive new messages.':data.length?'Showing latest '+data.length+' messages.':'No messages yet.');}catch(e){if(seq===chatSeq)chatNotice('Could not load messages. Try Refresh.');}}
-function stopChat(){chatSeq++;clearInterval(chatTimer);chatTimer=null;if(channel){api.removeChannel(channel).catch(()=>{});channel=null;}}
-$('chatOpen').onclick=async()=>{if(!uid)return;$('chatDialog').showModal();chatNotice('Loading contacts…');$('chatLog').replaceChildren();$('chatSend').disabled=true;try{await loadContacts();if(!$('chatDialog').open)return;await refreshChat();chatTimer=setInterval(refreshChat,12000);channel=api.channel('cd-chat-'+uid).on('postgres_changes',{event:'INSERT',schema:'public',table:'cd_messages',filter:'recipient=eq.'+uid},refreshChat).subscribe();}catch(e){chatNotice('Could not load approved contacts.');}};
+async function refreshChat(){const seq=++chatSeq,who=uid,other=$('chatContact').value;if(!who||!$('chatDialog').open)return;const log=$('chatLog');$('chatSend').disabled=!other||blocked.has(other)||sending;$('chatBlock').disabled=!other;$('chatBlock').textContent=blocked.has(other)?'Unblock contact':'Block contact';if(!other){log.replaceChildren();chatNotice('No approved contacts yet. Ask the administrator to add one.');return;}try{const {data,error}=await api.from('cd_messages').select('id,sender,recipient,body,created_at').or(`and(sender.eq.${who},recipient.eq.${other}),and(sender.eq.${other},recipient.eq.${who})`).order('created_at',{ascending:false}).limit(100);if(error)throw error;if(seq!==chatSeq||who!==uid||other!==$('chatContact').value||!$('chatDialog').open)return;const bottom=log.scrollHeight-log.scrollTop-log.clientHeight<45;const oldTop=log.scrollTop;log.replaceChildren();for(const m of data.reverse()){const bubble=el('div',m.body,'chat-bubble'+(m.sender===who?' mine':''));bubble.append(el('small',new Date(m.created_at).toLocaleString()));if(m.recipient===who){const report=el('button','Report');report.type='button';report.onclick=async()=>{const reason=prompt('Why are you reporting this message? (The administrator can review it.)');if(!reason?.trim())return;const r=await api.from('cd_reports').insert({reporter:who,message_id:m.id,reason:reason.trim().slice(0,1000)});chatNotice(r.error?'Could not submit report (it may already be reported).':'Report submitted to the project administrator.');};bubble.append(report);}log.append(bubble);}if(bottom||!oldTop)log.scrollTop=log.scrollHeight;else log.scrollTop=oldTop;markConversationRead(who,other,data);chatNotice(blocked.has(other)?'Contact blocked. You cannot send or receive new messages.':data.length?'Showing latest '+data.length+' messages.':'No messages yet.');}catch(e){if(seq===chatSeq)chatNotice('Could not load messages. Try Refresh.');}}
+let messageBadge = null;
+
+function setMessageBadge(unread) {
+  const favicon = $('tabIcon');
+  if (favicon.dataset.unread === String(unread)) return;
+  favicon.dataset.unread = String(unread);
+  // Reinsert the link so browsers refresh the favicon immediately.
+  favicon.remove();
+  const dot = unread ? '<circle cx="25" cy="7" r="6" fill="#dc2626" stroke="white" stroke-width="2"/>' : '';
+  const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+    + '<rect x="2" y="2" width="28" height="28" rx="7" fill="#253b64"/>'
+    + '<path d="M8 10h16v10H13l-5 4z" fill="#fff"/>' + dot + '</svg>';
+  favicon.href = 'data:image/svg+xml,' + encodeURIComponent(icon);
+  document.head.append(favicon);
+}
+
+function saveMessageReads(state) {
+  try {
+    localStorage.setItem(state.key, JSON.stringify({since: state.since, read: state.read}));
+  } catch {
+    // The badge still works for this session when browser storage is unavailable.
+  }
+}
+
+function startMessageBadge(who) {
+  stopMessageBadge();
+  const key = 'controlDeckMessageReads:' + who;
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
+  const state = {
+    key, who,
+    since: Number.isFinite(saved?.since) ? saved.since : Date.now(),
+    read: saved?.read && typeof saved.read === 'object' ? saved.read : {},
+    timer: null,
+    checking: false,
+    checkAgain: false
+  };
+  messageBadge = state;
+  saveMessageReads(state);
+  state.timer = setInterval(checkMessageBadge, 12000);
+  channel = api.channel('cd-chat-' + who)
+    .on('postgres_changes', {
+      event: 'INSERT', schema: 'public', table: 'cd_messages', filter: 'recipient=eq.' + who
+    }, () => {
+      if (messageBadge !== state) return;
+      void refreshChat();
+      void checkMessageBadge();
+    }).subscribe();
+  void checkMessageBadge();
+}
+
+function stopMessageBadge() {
+  clearInterval(messageBadge?.timer);
+  messageBadge = null;
+  if (channel) {
+    api.removeChannel(channel).catch(() => {});
+    channel = null;
+  }
+  setMessageBadge(false);
+}
+
+async function checkMessageBadge() {
+  const state = messageBadge;
+  if (!state) return;
+  if (state.checking) {
+    state.checkAgain = true;
+    return;
+  }
+  state.checking = true;
+  try {
+    const pageSize = 100;
+    let latest = state.since;
+    for (let offset = 0; messageBadge === state; offset += pageSize) {
+      const {data, error} = await api.from('cd_messages').select('sender,created_at')
+        .eq('recipient', state.who).gt('created_at', new Date(state.since).toISOString())
+        .order('created_at', {ascending: false}).order('id', {ascending: false})
+        .range(offset, offset + pageSize - 1);
+      if (error || messageBadge !== state) return;
+      if (offset === 0 && data.length) latest = Date.parse(data[0].created_at);
+      const unread = data.some(message =>
+        Date.parse(message.created_at) > Math.max(state.read[message.sender] ?? 0, state.since)
+      );
+      if (unread || data.length < pageSize) {
+        if (!unread && latest > state.since) {
+          state.since = latest;
+          saveMessageReads(state);
+        }
+        setMessageBadge(unread);
+        return;
+      }
+    }
+  } catch {
+    // Keep the previous badge if the connection drops. The next poll retries.
+  } finally {
+    state.checking = false;
+    if (messageBadge === state && state.checkAgain) {
+      state.checkAgain = false;
+      void checkMessageBadge();
+    }
+  }
+}
+
+function markConversationRead(who, other, messages) {
+  const state = messageBadge;
+  if (state?.who !== who || document.visibilityState !== 'visible') return;
+  const previous = Math.max(state.read[other] ?? 0, state.since);
+  let latest = previous;
+  for (const message of messages) {
+    if (message.sender === other) latest = Math.max(latest, Date.parse(message.created_at));
+  }
+  if (latest <= previous) return;
+  state.read[other] = latest;
+  saveMessageReads(state);
+  void checkMessageBadge();
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!messageBadge || document.visibilityState !== 'visible') return;
+  if ($('chatDialog').open) void refreshChat();
+  void checkMessageBadge();
+});
+setMessageBadge(false);
+
+function stopChat(){chatSeq++;clearInterval(chatTimer);chatTimer=null;}
+$('chatOpen').onclick=async()=>{if(!uid)return;$('chatDialog').showModal();chatNotice('Loading contacts…');$('chatLog').replaceChildren();$('chatSend').disabled=true;try{await loadContacts();if(!$('chatDialog').open)return;await refreshChat();if($('chatDialog').open)chatTimer=setInterval(refreshChat,12000);}catch(e){chatNotice('Could not load approved contacts.');}};
 $('chatClose').onclick=()=>$('chatDialog').close();$('chatDialog').addEventListener('close',stopChat);$('chatRefresh').onclick=async()=>{try{await loadContacts();await refreshChat()}catch(e){chatNotice('Could not refresh contacts.');}};$('chatContact').onchange=()=>{$('chatLog').replaceChildren();$('chatText').value='';refreshChat();};
 $('chatForm').onsubmit=async e=>{e.preventDefault();const who=uid,other=$('chatContact').value,body=$('chatText').value.trim();if(!who||!other||!body||sending||blocked.has(other))return;sending=true;$('chatSend').disabled=true;try{const {error}=await api.from('cd_messages').insert({sender:who,recipient:other,body});if(error)throw error;$('chatText').value='';await refreshChat();}catch(e){chatNotice('Message not sent. Check your connection or contact permissions.');}finally{sending=false;$('chatSend').disabled=!$('chatContact').value||blocked.has($('chatContact').value);}};
 $('chatBlock').onclick=async()=>{const other=$('chatContact').value;if(!other||!uid)return;const isBlocked=blocked.has(other);if(!confirm(isBlocked?'Unblock this contact?':'Block this contact from sending or receiving new messages with you?'))return;const r=isBlocked?await api.from('cd_blocks').delete().eq('blocker',uid).eq('blocked',other):await api.from('cd_blocks').insert({blocker:uid,blocked:other});if(r.error){chatNotice('Could not change block settings.');return;}await loadContacts();await refreshChat();};
