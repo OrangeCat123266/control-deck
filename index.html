@@ -925,8 +925,9 @@ body.lava-theme {
   align-items: center;
   gap: 16px;
   padding: clamp(20px, 4vw, 42px);
+  padding-bottom: 60px;
   border: 1px solid var(--lava-line);
-  border-radius: 20px;
+  border-radius: 30px;
   background: radial-gradient(ellipse at 85% 120%, #74321f, transparent 65%),
     linear-gradient(112deg, #21191c, #452421);
   box-shadow: 0 12px 32px #0e0b0ba0;
@@ -934,14 +935,25 @@ body.lava-theme {
 .lava-theme #plannerHeader::before {
   content: '';
   position: absolute;
-  inset: auto -5% 0 28%;
-  height: 38%;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(90deg, #ce4d2b, #ffb768, #f36c36);
-  clip-path: polygon(0 100%, 24% 84%, 42% 43%, 55% 58%, 69% 13%, 83% 41%, 100% 0,
-    100% 12%, 83% 53%, 69% 26%, 55% 69%, 42% 56%, 24% 91%, 7% 100%);
-  opacity: .78;
+  bottom: 15px;
+  right: -25px;
+  width: 72%;
+  height: 28px;
+  border-radius: 62% 39% 34% 52% / 75% 56% 48% 31%;
+  transform: rotate(-2deg);
+  background: linear-gradient(104deg,#7d2327,#f04f30,#ffc16a,#f04f30,#7d2327);
+  background-size: 220% 100%;
+  background-position: 42% center;
+  box-shadow: 0 0 24px #ff652a52, inset 0 -6px #6f22285e;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lava-theme #plannerHeader::before { animation: lava-flow 8s ease-in-out infinite alternate; }
+}
+@keyframes lava-flow {
+  from { background-position: 20% center; transform: translateX(0) rotate(-2deg); }
+  to { background-position: 80% center; transform: translateX(-12px) rotate(1deg); }
 }
 .lava-theme #accountTitle {
   margin: 6px 0;
@@ -954,7 +966,11 @@ body.lava-theme {
   color: var(--lava-text);
   border-color: var(--lava-line);
 }
-.lava-theme :is(.day-nav,.tests-panel,.side) { border-top: 2px solid #d4774b; }
+.lava-theme :is(.panel,.stat,.day-nav,.ships-progress,dialog) { border-radius: 22px; }
+.lava-theme button { border-radius: 999px; }
+.lava-theme :is(input,select,textarea,.chat-bubble,.test-date,.tag) { border-radius: 12px; }
+.lava-theme .week button { border-radius: 16px; }
+.lava-theme :is(.progress,.ships-track) { border-radius: 999px; }
 .lava-theme :is(.muted,.meta,.note,.date-note,.count,.empty,.test-empty,.test-note,.done .taskname) {
   color: var(--lava-muted);
 }
