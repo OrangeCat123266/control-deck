@@ -1017,6 +1017,10 @@ body.lava-theme {
   .magma-ribbon .ribbon-current { stroke-width: 2px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .lava-theme .magma-ribbon {
+    height: calc(100% + 112px);
+    transform: translate(-50%, var(--magma-scroll-offset, 0px));
+  }
   .lava-theme .ribbon-current { animation: magma-current 20s linear infinite; }
 }
 @keyframes magma-current {
@@ -1175,16 +1179,20 @@ void prepareInvite();
 $('cloudRefresh').onclick=async()=>{if(!uid||writing)return;if(dirty&&!conflict){await flush();if(dirty)return;}if(conflict&&!confirm('Replace unsaved local changes with the latest cloud copy? Export a backup first if you need to keep them.'))return;try{await fetchPlanner()}catch(e){saveStatus.textContent='Could not refresh cloud data.';}};
 window.addEventListener('beforeunload',e=>{if(ready&&(dirty||writing)){e.preventDefault();e.returnValue='';}});
 
-function updateSovereignsPosition() {
-  if (!document.body.classList.contains('quest-theme')) return;
+function updateThemeBackgroundPosition() {
+  const theme = document.body.classList;
+  const quest = theme.contains('quest-theme');
+  const lava = theme.contains('lava-theme');
+  if (!quest && !lava) return;
   const page = document.scrollingElement;
   const distance = page.scrollHeight - page.clientHeight;
   const progress = distance > 0 ? Math.max(0, Math.min(1, page.scrollTop / distance)) : 0;
-  document.body.style.setProperty('--sovereigns-position', (progress * 100) + '%');
+  if (quest) document.body.style.setProperty('--sovereigns-position', (progress * 100) + '%');
+  if (lava) document.body.style.setProperty('--magma-scroll-offset', (-112 * progress) + 'px');
 }
 
-window.addEventListener('scroll', updateSovereignsPosition, {passive: true});
-window.addEventListener('resize', updateSovereignsPosition);
+window.addEventListener('scroll', updateThemeBackgroundPosition, {passive: true});
+window.addEventListener('resize', updateThemeBackgroundPosition);
 
 function applyAccountTheme(displayName = '', useLava = false) {
   const name = displayName.trim().toLowerCase();
@@ -1202,7 +1210,7 @@ function applyAccountTheme(displayName = '', useLava = false) {
   document.body.classList.toggle('galaxy-theme', galaxy);
   document.body.classList.toggle('quest-theme', quest);
   document.body.classList.toggle('winter-theme', winter || christmas);
-  if (quest) requestAnimationFrame(updateSovereignsPosition);
+  if (quest || lava) requestAnimationFrame(updateThemeBackgroundPosition);
   $('weeklyProgressLabel').textContent = quest ? 'Weekly quest progress' : 'CONTROL DECK • WEEKLY PROGRESS';
   $('plannerHeader').classList.toggle('holiday-hero', holiday);
   $('plannerSubtitle').textContent = holiday ? 'The Holiday Edition' : 'School planner';
