@@ -2,7 +2,7 @@
   "name": "control-deck",
   "deploy": {
     "install": "true",
-    "build": "mkdir -p dist && cp index.html dist/index.html",
+    "build": "mkdir -p dist && version=$(sha256sum index.html | cut -d ' ' -f 1) && sed \"s/__CONTROL_DECK_BUILD__/$version/\" index.html > dist/index.html && printf '%s\\n' \"$version\" > dist/deck-version.txt",
     "output_directory": "dist"
   }
 }
