@@ -905,16 +905,17 @@ body.cooper-christmas::after {
 
 body.lava-theme {
   color-scheme: dark;
-  --lava-text: #fff3e7;
-  --lava-muted: #dbc3b5;
-  --lava-panel: #291d1d;
-  --lava-control: #362727;
-  --lava-line: #996044;
-  --lava-gold: #ffbf79;
-  --lava-bright: linear-gradient(110deg, #ffcf85, #ff9b64);
+  isolation: isolate;
+  --lava-text: #fff8e1;
+  --lava-muted: #ddd3bf;
+  --lava-panel: #191719;
+  --lava-control: #272326;
+  --lava-line: #a13237;
+  --lava-gold: #ffdc55;
+  --lava-bright: #ffdb39;
   color: var(--lava-text);
-  background: radial-gradient(ellipse at 94% 8%, #5a231e, transparent 55%),
-    radial-gradient(ellipse at left bottom, #3c211d, transparent 62%), #161315;
+  background: radial-gradient(ellipse at 94% 8%, #520e15, transparent 55%),
+    radial-gradient(ellipse at left bottom, #300a10, transparent 62%), #100e11;
   min-height: 100vh;
 }
 .lava-theme #plannerHeader {
@@ -928,8 +929,8 @@ body.lava-theme {
   padding-bottom: 60px;
   border: 1px solid var(--lava-line);
   border-radius: 30px;
-  background: radial-gradient(ellipse at 85% 120%, #74321f, transparent 65%),
-    linear-gradient(112deg, #21191c, #452421);
+  background: radial-gradient(ellipse at 85% 120%, #650f1a, transparent 65%),
+    linear-gradient(112deg, #191519, #3c1017);
   box-shadow: 0 12px 32px #0e0b0ba0;
 }
 .lava-theme #plannerHeader::before {
@@ -943,7 +944,7 @@ body.lava-theme {
   height: 28px;
   border-radius: 62% 39% 34% 52% / 75% 56% 48% 31%;
   transform: rotate(-2deg);
-  background: linear-gradient(104deg,#7d2327,#f04f30,#ffc16a,#f04f30,#7d2327);
+  background: linear-gradient(104deg,#7d2327,#ef302b,#ffe44e,#ef302b,#7d2327);
   background-size: 220% 100%;
   background-position: 42% center;
   box-shadow: 0 0 24px #ff652a52, inset 0 -6px #6f22285e;
@@ -984,14 +985,14 @@ body.lava-theme {
 .lava-theme :focus-visible { outline: 2px solid var(--lava-gold); outline-offset: 2px; }
 .lava-theme input[type=checkbox] { accent-color: var(--lava-gold); }
 .lava-theme :is(.primary,.week button.active,.view-links button.active,.side button.active) {
-  color: #2b1714;
+  color: #241708;
   background: var(--lava-bright);
-  border-color: #ffbb7f;
+  border-color: #ffe886;
 }
 .lava-theme .week button.is-today:not(.active) { border-color: var(--lava-gold); }
 .lava-theme :is(.weekday,.day-count) { opacity: 1; }
 .lava-theme :is(.side button.active .count,.week button.active .test-marker) { color: #442117; }
-.lava-theme .test-marker { color: #ffd895; }
+.lava-theme .test-marker { color: #ffe37b; }
 .lava-theme :is(.task,.test-row) { border-top-color: #684536; }
 .lava-theme :is(#addClass,#renameClasses) { color: var(--lava-gold) !important; }
 .lava-theme :is(.tag,.test-date) { background: #4b2e25 !important; color: #ffdbb4 !important; }
@@ -1002,16 +1003,51 @@ body.lava-theme {
 .lava-theme .high-task { border-left-color: #ff9679 !important; box-shadow: none; }
 .lava-theme :is(.progress,.ships-track) { background: #51322a; }
 .lava-theme :is(.progress i,.ships-track i) { background: var(--lava-bright); }
-.lava-theme .ships-progress { background: linear-gradient(110deg,#39221f,#4b2d23); border-color: #ab6b4c; }
-.lava-theme .ships-progress.ready { background: linear-gradient(110deg,#3f2620,#603923); }
+.lava-theme .ships-progress { background: linear-gradient(110deg,#2f1519,#4b1820); border-color: #ab6b4c; }
+.lava-theme .ships-progress.ready { background: linear-gradient(110deg,#3e191e,#561b20); }
 .lava-theme :is(.ships-title,.ships-detail) { color: var(--lava-text); }
 .lava-theme :is(.ships-kicker,.ships-title strong,.ships-progress.ready .ships-title strong,.ships-icon) { color: var(--lava-gold); }
 .lava-theme dialog::backdrop { background: #130b0bd4; }
 .lava-theme #priorityBanner { background: #512a2b; color: #ffd8d2; border-color: #b06d5d; }
 .lava-theme #chatLog { background: #1e1718; border-color: var(--lava-line); }
-.lava-theme .chat-bubble { background: #3c2d2e; color: var(--lava-text); }
-.lava-theme .chat-bubble.mine { background: #573629; color: var(--lava-text); }
+.lava-theme .chat-bubble { background: #292529; color: var(--lava-text); }
+.lava-theme .chat-bubble.mine { background: #4e1820; color: var(--lava-text); }
 .lava-theme .chat-bubble small { color: var(--lava-muted); }
+
+.lava-theme #workspace::before,
+.lava-theme #workspace::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  top: -16px;
+  bottom: -16px;
+  width: clamp(12px, calc((100vw - 1120px) / 2), 114px);
+  background:
+    radial-gradient(ellipse at 41% 32%, #fff292 0%, #ffdc32 15%, #ff5032 36%, transparent 64%)
+      center 0 / 100% 228px repeat-y,
+    radial-gradient(ellipse at 68% 60%, #ffe344 0%, #ff6a36 22%, #dd2027 47%, transparent 68%)
+      center 0 / 100% 317px repeat-y,
+    linear-gradient(90deg,#32070a,#b5111a 24%,#e42b29 52%,#781018 79%,#270608);
+  box-shadow: 0 0 28px #e629244f;
+}
+.lava-theme #workspace::before {
+  left: 0;
+  border-radius: 0 58% 43% 0 / 0 9% 13% 0;
+}
+.lava-theme #workspace::after {
+  right: 0;
+  border-radius: 49% 0 0 57% / 12% 0 0 8%;
+  background-position-y: -89px, -160px, 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lava-theme #workspace::before { animation: lava-side-current 5s linear infinite; }
+  .lava-theme #workspace::after { animation: lava-side-current 6.5s linear -2.1s infinite; }
+}
+@keyframes lava-side-current {
+  from { background-position-y: 0, 0, 0; }
+  to { background-position-y: 228px, 317px, 0; }
+}
 
 </style></head><body class="ambient-open mode-amber"><div id="cockpitView" aria-hidden="true"></div><section id="loginScreen" class="login-screen"><div class="login-card"><div class="login-mark">CONTROL / DECK</div><h1 id="loginTitle">Your workspace.</h1><p id="loginDescription" class="muted">Sign in with your approved Control Deck account.</p><form id="loginForm"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="username" required><label for="loginPassword">Password</label><input type="password" id="loginPassword" autocomplete="current-password" required><button class="primary" type="submit" id="loginSubmit">Sign in</button></form><form id="inviteForm" hidden>
   <label for="invitePassword">New password</label>
