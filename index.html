@@ -1549,6 +1549,14 @@ async function checkPlannerUpdate() {
     if (!response.ok) return;
     const latest = (await response.text()).trim();
     if (!buildFingerprint.test(latest) || latest === plannerBuild) return;
+    const attemptKey = 'controlDeckUpdate:' + latest;
+    if (sessionStorage.getItem(attemptKey)) return;
+    const target = new URL(location.href);
+    target.searchParams.set('deck-build', latest);
+    const page = await fetch(target, { cache: 'no-store' });
+    if (!page.ok) return;
+    const html = await page.text();
+    if (!html.includes('<meta name="control-deck-build" content="' + latest + '">')) return;
     if (document.hidden) return;
     $('plannerUpdateNotice').hidden = false;
     if (dirty || writing || sending || requestSend.disabled ||
@@ -1556,7 +1564,8 @@ async function checkPlannerUpdate() {
         $('loginEmail').value || $('loginPassword').value ||
         $('requestTitle').value || $('requestDetails').value || $('chatText').value ||
         document.querySelector('dialog[open]') || location.hash) return;
-    location.reload();
+    sessionStorage.setItem(attemptKey, '1');
+    location.replace(target.href);
   } catch {
     // Keep the current planner usable while offline.
   } finally {
